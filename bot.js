@@ -1,0 +1,66 @@
+let userName;
+let userAge;
+let userLocation;
+let currentStep = 1;
+let secondChance = 1;
+let input = document.getElementById('message');
+let button = document.getElementById('submit-btn')
+button.addEventListener('click', showUserName);
+function showUserName(){
+    if(input.value === ''){
+        return;
+    }
+    if(currentStep === 1){
+    document.getElementById('answer1').innerHTML = '';
+    document.getElementById('answer1').innerHTML += `<p>Your name is ${input.value}. That's so cool!</p><p>Next question:</p><p>How old are you?</p><p id="answer2"></p>`;
+    userName = input.value;
+    input.value = '';
+    input.placeholder = 'Type in your age';
+    input.type = 'number';
+    ++currentStep;
+    console.log(upperCase.toUpperCase());
+    }
+}
+button.addEventListener('click', showUserAge);
+function showUserAge(){
+    if(input.value === ''){
+        return;
+    }
+    if (currentStep === 2) {
+        let unit = input.value === '1' ? 'year' : 'years';
+        document.getElementById('answer2').innerHTML = `
+        <p>You're ${input.value} ${unit} old. You're so big!</p>
+        <p>Next question:</p>
+        <p>Where do you live?</p>
+        <p id="answer3"></p>`;
+        userAge = input.value;
+        input.value = '';
+        input.placeholder = 'Type in where you live';
+        input.type = 'text';
+        ++currentStep;
+}else{
+        return;
+    }
+}
+button.addEventListener('click', showUserLocation);
+function showUserLocation(){
+    if(input.value === ''){
+        return;
+    }
+    if(currentStep === 3){
+        document.getElementById('answer3').innerHTML = '';
+        document.getElementById('answer3').innerHTML += `<p>You live in ${input.value}. Wow that amazing!</p><p id="answer4"></p>`;
+        userLocation = input.value;
+        input.value = '';
+        input.placeholder = 'Type in simple question';
+        input.type = 'text';
+        ++currentStep;
+        Finish();
+    }else{
+        return;
+    }
+}
+function Finish(){
+    document.getElementById('answer4').innerHTML = '';
+    document.getElementById('answer4').innerHTML += `<p>So let's review your status:<div style="background: #1E252F;color: #EFF1F5;border: 2px #313B4A solid;width: 600px;height: auto;border-radius: 6px;padding: 20px; margin: 15px;"></p><p>Name: ${userName}</p><p>Age: ${userAge}</p><p>Location: ${userLocation}</div></p><p>You are such a wonderful person.<br>Thank you for you time.<br>Byeeeee! 👋</p>`;
+}
