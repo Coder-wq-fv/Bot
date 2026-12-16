@@ -43,8 +43,11 @@ input{
     background: #5C95F2;
 }
 input::placeholder{
-    color: #0F2952;
+    color: #3A5278;
     opacity: 1; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 #inputs{
     display: flex;
