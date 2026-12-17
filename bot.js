@@ -49,13 +49,13 @@ function showUserLocation(){
     }
     if(currentStep === 3){
         document.getElementById('answer3').innerHTML = '';
-        document.getElementById('answer3').innerHTML += `<p>You live in ${input.value}. Wow that amazing!</p><p id="answer4"></p>`;
+        document.getElementById('answer3').innerHTML += `<p>You live in ${input.value}. Wow that amazing!</p><button id="review" style="width: auto; padding: 6px; font-weight: normal;">Do you want to review status?</button><p id="answer4"></p>`;
         userLocation = input.value;
         input.value = '';
-        input.placeholder = 'Type in simple question';
+        input.placeholder = '';
         input.type = 'text';
         ++currentStep;
-        Finish();
+        document.getElementById('review').addEventListener('click', Finish);
     }else{
         return;
     }
