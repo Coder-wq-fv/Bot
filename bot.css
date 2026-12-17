@@ -71,3 +71,6 @@ button{
 p{
     font-size: clamp(1.1rem, 4vw, 1.8rem);
 }
+button:hover{
+    background-color: #3A7DE9;
+}

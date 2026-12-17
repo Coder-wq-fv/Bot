@@ -51,7 +51,7 @@ function showUserLocation(){
         userLocation = input.value;
         userLocation = capitalized(userLocation);
         document.getElementById('answer3').innerHTML = '';
-        document.getElementById('answer3').innerHTML += `<p>You live in ${userLocation}. Wow that amazing!</p><button id="review" style="width: auto; padding: 6px; font-weight: normal;">Do you want to review status?</button><p id="answer4"></p>`;
+        document.getElementById('answer3').innerHTML += `<p>You live in ${userLocation}. Wow that amazing!</p><button id="review" style="width: auto; padding: 10px; font-weight: 600; font-size: 1rem;">Do you want to review status?</button><p id="answer4"></p>`;
         input.value = '';
         input.placeholder = '';
         input.type = 'text';
@@ -63,7 +63,7 @@ function showUserLocation(){
 }
 function Finish(){
     document.getElementById('answer4').innerHTML = '';
-    document.getElementById('answer4').innerHTML += `<p>So let's review your status:<div style="background: #1E252F;color: #EFF1F5;border: 2px #313B4A solid;width: 600px;height: auto;border-radius: 6px;padding: 20px; margin: 15px;"></p><p>Name: ${userName}</p><p>Age: ${userAge}</p><p>Location: ${userLocation}</div></p><p>You are such a wonderful person.<br>Thank you for you time.<br>Byeeeee! 👋</p>`;
+    document.getElementById('answer4').innerHTML += `<p>So let's review your status:<div style="background: #1E252F;color: #EFF1F5;border: 2px #313B4A solid;width: 100%; max-width: 600px;height: auto;border-radius: 6px;padding: 20px; margin: 15px;"></p><p>Name: ${userName}</p><p>Age: ${userAge}</p><p>Location: ${userLocation}</div></p><p>You are such a wonderful person.<br>Thank you for you time.<br>Byeeeee! 👋</p>`;
 }
 function capitalized(info){
     return info[0].toUpperCase() + info.slice(1);
