@@ -11,14 +11,14 @@ function showUserName(){
         return;
     }
     if(currentStep === 1){
-    document.getElementById('answer1').innerHTML = '';
-    document.getElementById('answer1').innerHTML += `<p>Your name is ${input.value}. That's so cool!</p><p>Next question:</p><p>How old are you?</p><p id="answer2"></p>`;
     userName = input.value;
+    userName = capitalized(userName);
+    document.getElementById('answer1').innerHTML = '';
+    document.getElementById('answer1').innerHTML += `<p>Your name is ${userName}. That's so cool!</p><p>Next question:</p><p>How old are you?</p><p id="answer2"></p>`;
     input.value = '';
     input.placeholder = 'Type in your age';
     input.type = 'number';
     ++currentStep;
-    console.log(upperCase.toUpperCase());
     }
 }
 button.addEventListener('click', showUserAge);
@@ -48,9 +48,10 @@ function showUserLocation(){
         return;
     }
     if(currentStep === 3){
-        document.getElementById('answer3').innerHTML = '';
-        document.getElementById('answer3').innerHTML += `<p>You live in ${input.value}. Wow that amazing!</p><button id="review" style="width: auto; padding: 6px; font-weight: normal;">Do you want to review status?</button><p id="answer4"></p>`;
         userLocation = input.value;
+        userLocation = capitalized(userLocation);
+        document.getElementById('answer3').innerHTML = '';
+        document.getElementById('answer3').innerHTML += `<p>You live in ${userLocation}. Wow that amazing!</p><button id="review" style="width: auto; padding: 6px; font-weight: normal;">Do you want to review status?</button><p id="answer4"></p>`;
         input.value = '';
         input.placeholder = '';
         input.type = 'text';
@@ -63,4 +64,7 @@ function showUserLocation(){
 function Finish(){
     document.getElementById('answer4').innerHTML = '';
     document.getElementById('answer4').innerHTML += `<p>So let's review your status:<div style="background: #1E252F;color: #EFF1F5;border: 2px #313B4A solid;width: 600px;height: auto;border-radius: 6px;padding: 20px; margin: 15px;"></p><p>Name: ${userName}</p><p>Age: ${userAge}</p><p>Location: ${userLocation}</div></p><p>You are such a wonderful person.<br>Thank you for you time.<br>Byeeeee! 👋</p>`;
+}
+function capitalized(info){
+    return info[0].toUpperCase() + info.slice(1);
 }
